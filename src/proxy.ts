@@ -12,5 +12,5 @@ export function proxy(request: NextRequest) {
 export const config = {
   // Everything except Next internals and files with an extension
   // (favicon.ico, manifest.json, the domain-verification html, images).
-  matcher: ["/((?!_next/static|_next/image|.*\.[\w]+$).*)"],
+  matcher: ["/((?!_next/static|_next/image|.*\\.[\\w]+$).*)"],
 };

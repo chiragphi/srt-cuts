@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Instrument_Sans, Space_Mono } from "next/font/google";
+import { Anton, Fraunces, Instrument_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
 
 const anton = Anton({
@@ -22,13 +22,21 @@ const spaceMono = Space_Mono({
   variable: "--font-mono-space",
 });
 
+// Editorial serif for the landing page's display type.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fraunces",
+  axes: ["SOFT", "opsz"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://srtcuts.hair"),
   title: "SRT Cuts",
-  description: "SRT Cuts is between builds. Check back soon.",
+  description: "Licensed barber from Herriman, Utah. Book a cut at Savant Barbershop, South Jordan.",
   openGraph: {
-    title: "SRT Cuts — Big things coming",
-    description: "SRT Cuts is between builds. Check back soon.",
+    title: "SRT Cuts — Herriman barber",
+    description: "Sharp cuts, clean lines. Book a cut at Savant Barbershop, South Jordan.",
     siteName: "SRT Cuts",
     type: "website",
     images: [{ url: "/srt-logo.png", width: 512, height: 512, alt: "SRT Cuts" }],
@@ -37,14 +45,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07040c",
+  themeColor: "#09060d",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${anton.variable} ${instrument.variable} ${spaceMono.variable}`}>
+    <html lang="en" className={`${anton.variable} ${instrument.variable} ${spaceMono.variable} ${fraunces.variable}`}>
       <body>{children}</body>
     </html>
   );
